@@ -1,0 +1,25 @@
+name: Check Supabase wishes endpoint
+
+on:
+  schedule:
+    - cron: '17 */8 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check-wishes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Read from the public wishes endpoint
+        env:
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          : "${SUPABASE_URL:?Missing repository variable VITE_SUPABASE_URL}"
+          : "${SUPABASE_ANON_KEY:?Missing repository variable VITE_SUPABASE_ANON_KEY}"
+          curl --silent --show-error --fail --output /dev/null \
+            --max-time 20 --retry 2 --retry-max-time 75 \
+            --header "apikey: ${SUPABASE_ANON_KEY}" \
+            "${SUPABASE_URL%/}/rest/v1/rpc/get_public_rsvp_wishes?select=created_at&limit=1"
