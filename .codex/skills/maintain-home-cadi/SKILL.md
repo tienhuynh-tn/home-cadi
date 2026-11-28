@@ -20,10 +20,10 @@ Do not commit or push unless the user explicitly requests it.
 ## Reference Routing
 
 - For site purpose, current copy, and project facts, read `references/project-overview.md`.
-- For file ownership and repository layout, read `references/structure.md`.
+- For file ownership and repository layout, see [Project Structure](../../../README.md#project-structure).
 - For visual changes, typography, spacing, and mobile layout, read `references/design-guidelines.md`.
-- For cover image replacement, read `references/image-workflow.md`.
-- For build, deploy, GitHub Pages, Netlify, commit, or push work, read `references/deploy-and-git.md`.
+- For cover image replacement, see [Image Workflow](../../../README.md#image-workflow).
+- For build and deployment settings, see [Deployment](../../../README.md#deployment).
 
 ## Core Workflow
 
@@ -33,8 +33,3 @@ Do not commit or push unless the user explicitly requests it.
 4. Run `npm run build` after source, asset, config, or deployment changes.
 5. For visual work, start or reuse `npm run dev -- --host 127.0.0.1` when a preview is useful.
 6. Review the final diff before summarizing.
-
-## Cover Image Workflow
-
-The cover page uses the original image directly at `public/assets/cover.jpeg`.
-Read `references/image-workflow.md` before replacing it.
